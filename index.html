@@ -1,0 +1,143 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Scrapbook New Year Card ✨</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{
+ margin:0;
+ font-family:'Segoe UI',sans-serif;
+ background:#fdf7ff;
+ overflow-x:hidden;
+}
+
+/* ✨ Scrapbook Pattern BG */
+.scrap{
+ background-image:
+  radial-gradient(circle at 10% 20%, rgba(255,225,245,0.9) 0%, rgba(255,240,255,0.9) 40%, rgba(245,230,255,0.9) 100%),
+  url("data:image/svg+xml;utf8,  <svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'>  <circle cx='40' cy='40' r='6' fill='%23ffb3e6' opacity='0.4'/>  <circle cx='120' cy='90' r='4' fill='%23cfaaff' opacity='0.4'/>  <circle cx='160' cy='150' r='5' fill='%23ffd6f9' opacity='0.4'/>  <path d='M20 160 q10 -10 20 0' stroke='%23ff9ed1' stroke-width='3' opacity='0.3' fill='none'/>  <path d='M100 40 q15 -10 30 0' stroke='%23dab6ff' stroke-width='3' opacity='0.3' fill='none'/>  </svg>");
+ background-size: cover, 180px;
+ padding-bottom:40px;
+}
+
+/* Envelope */
+.envelope-box{
+ width:280px;height:190px;margin:40px auto;position:relative;cursor:pointer;
+}
+.env{
+ width:100%;height:100%;background:#ffcae6;border-radius:14px;position:absolute;
+ box-shadow:0 12px 30px rgba(0,0,0,0.15);
+ transition:0.6s;transform-origin:top;
+}
+.env.open{transform:rotateX(70deg);}
+
+/* Pages */
+.page{
+ display:none;opacity:0;transition:0.5s;padding:20px;text-align:center;
+}
+.page.active{display:block;opacity:1;}
+.page.flip{animation:flip 0.6s forwards;}
+@keyframes flip{
+ from{transform:rotateY(90deg);opacity:0;}
+ to{transform:rotateY(0);opacity:1;}
+}
+
+/* Scrap frame */
+.frame{
+ width:220px;height:220px;margin:10px auto;border-radius:16px;
+ background:rgba(255,255,255,0.7);
+ backdrop-filter:blur(6px);
+ border:2px dashed #ff8ac9;
+ display:flex;justify-content:center;align-items:center;
+ font-size:0.9rem;color:#555;
+ box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* Buttons */
+.btn{
+ padding:10px 16px;border:none;border-radius:10px;background:#ff86c0;color:#fff;
+ margin:10px;cursor:pointer;font-weight:bold;font-size:1rem;
+ box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Final folded note */
+.fold{
+ width:320px;margin:20px auto;background:#d7c3a2;
+ padding:22px;border-radius:10px;cursor:pointer;text-align:center;
+ font-size:1.3rem;font-weight:bold;transition:0.5s;
+ box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.inner{
+ display:none;width:300px;margin:20px auto;background:#e7d6ff;padding:20px;border-radius:14px;
+ box-shadow:0 8px 20px rgba(0,0,0,0.1);font-size:1rem;line-height:1.4;
+ border:2px dashed #c9aaff;
+}
+
+h2{font-size:1.8rem;margin-bottom:8px;color:#444;}
+</style>
+</head>
+<body class="scrap">
+
+<!-- ENVELOPE -->
+<div class="envelope-box" onclick="openEnv()">
+ <div class="env" id="env"></div>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page" id="p1">
+ <h2>Sunflower ✨</h2>
+ <div class="frame">Sunflower Photo Placeholder</div>
+ <p>Yaha sunflower ka paragraph aayega.</p>
+ <button class="btn" onclick="go(2)">Next</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+ <h2>Pink Rose ✨</h2>
+ <div class="frame">Pink Rose Placeholder</div>
+ <p>Yaha pink rose ka paragraph aayega.</p>
+ <button class="btn" onclick="go(1)">Prev</button>
+ <button class="btn" onclick="go(3)">Next</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+ <h2>Yellow Rose ✨</h2>
+ <div class="frame">Yellow Rose Placeholder</div>
+ <p>Yaha yellow rose ka paragraph aayega.</p>
+ <button class="btn" onclick="go(2)">Prev</button>
+ <button class="btn" onclick="go(4)">Next</button>
+</div>
+
+<!-- FINAL FOLDED NOTE -->
+<div class="page" id="p4">
+ <div class="fold" onclick="openNote()">Open karrrr bhaiii ✨</div>
+ <div class="inner" id="inner">
+  Yaha tera final paragraph aayega. Tu ise Notepad se edit kar sakta hai.
+ </div>
+ <button class="btn" onclick="go(3)">Prev</button>
+</div>
+
+<script>
+function openEnv(){
+ document.getElementById('env').classList.add('open');
+ setTimeout(()=>{go(1)},600);
+}
+
+function go(n){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ let pg=document.getElementById('p'+n);
+ pg.classList.add('active');
+ pg.classList.add('flip');
+ setTimeout(()=>pg.classList.remove('flip'),700);
+}
+
+function openNote(){
+ document.getElementById('inner').style.display='block';
+}
+</script>
+
+</body>
+</html>
