@@ -1,141 +1,209 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<title>Scrapbook New Year Card ✨</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Year Scrapbook Card ✨</title>
+
 <style>
-body{
- margin:0;
- font-family:'Segoe UI',sans-serif;
- background:#fdf7ff;
- overflow-x:hidden;
+/* ------------------- GENERAL THEME ------------------- */
+
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: #f6dce9; /* soft pastel pink */
+    background-image: radial-gradient(#f3b8cc 1px, transparent 1px),
+                      radial-gradient(#eeb6d2 1px, transparent 1px);
+    background-size: 30px 30px;
+    background-position: 0 0, 15px 15px;
+    overflow-x: hidden;
 }
 
-/* ✨ Scrapbook Pattern BG */
-.scrap{
- background-image:
-  radial-gradient(circle at 10% 20%, rgba(255,225,245,0.9) 0%, rgba(255,240,255,0.9) 40%, rgba(245,230,255,0.9) 100%),
-  url("data:image/svg+xml;utf8,  <svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'>  <circle cx='40' cy='40' r='6' fill='%23ffb3e6' opacity='0.4'/>  <circle cx='120' cy='90' r='4' fill='%23cfaaff' opacity='0.4'/>  <circle cx='160' cy='150' r='5' fill='%23ffd6f9' opacity='0.4'/>  <path d='M20 160 q10 -10 20 0' stroke='%23ff9ed1' stroke-width='3' opacity='0.3' fill='none'/>  <path d='M100 40 q15 -10 30 0' stroke='%23dab6ff' stroke-width='3' opacity='0.3' fill='none'/>  </svg>");
- background-size: cover, 180px;
- padding-bottom:40px;
+/* center container */
+.wrapper {
+    max-width: 700px;
+    margin: auto;
+    padding: 20px;
+    text-align: center;
 }
 
-/* Envelope */
-.envelope-box{
- width:280px;height:190px;margin:40px auto;position:relative;cursor:pointer;
-}
-.env{
- width:100%;height:100%;background:#ffcae6;border-radius:14px;position:absolute;
- box-shadow:0 12px 30px rgba(0,0,0,0.15);
- transition:0.6s;transform-origin:top;
-}
-.env.open{transform:rotateX(70deg);}
-
-/* Pages */
-.page{
- display:none;opacity:0;transition:0.5s;padding:20px;text-align:center;
-}
-.page.active{display:block;opacity:1;}
-.page.flip{animation:flip 0.6s forwards;}
-@keyframes flip{
- from{transform:rotateY(90deg);opacity:0;}
- to{transform:rotateY(0);opacity:1;}
+/* sparkles */
+.sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0.7;
+  animation: sparkleAnimation 2s infinite ease-in-out;
 }
 
-/* Scrap frame */
-.frame{
- width:220px;height:220px;margin:10px auto;border-radius:16px;
- background:rgba(255,255,255,0.7);
- backdrop-filter:blur(6px);
- border:2px dashed #ff8ac9;
- display:flex;justify-content:center;align-items:center;
- font-size:0.9rem;color:#555;
- box-shadow:0 8px 20px rgba(0,0,0,0.1);
+@keyframes sparkleAnimation {
+  0% { transform: scale(0.5); opacity: 0.5; }
+  50% { transform: scale(1.4); opacity: 1; }
+  100% { transform: scale(0.5); opacity: 0.5; }
 }
 
-/* Buttons */
-.btn{
- padding:10px 16px;border:none;border-radius:10px;background:#ff86c0;color:#fff;
- margin:10px;cursor:pointer;font-weight:bold;font-size:1rem;
- box-shadow:0 4px 10px rgba(0,0,0,0.1);
+/* ------------------- ENVELOPE ------------------- */
+
+#envelope {
+  width: 330px;
+  height: 220px;
+  background: url('https://i.imgur.com/uY3C3R3.jpeg'); /* vintage paper */
+  background-size: cover;
+  margin: 40px auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: transform .5s ease;
 }
 
-/* Final folded note */
-.fold{
- width:320px;margin:20px auto;background:#d7c3a2;
- padding:22px;border-radius:10px;cursor:pointer;text-align:center;
- font-size:1.3rem;font-weight:bold;transition:0.5s;
- box-shadow:0 10px 25px rgba(0,0,0,0.15);
+#envelope:hover {
+  transform: scale(1.03);
 }
 
-.inner{
- display:none;width:300px;margin:20px auto;background:#e7d6ff;padding:20px;border-radius:14px;
- box-shadow:0 8px 20px rgba(0,0,0,0.1);font-size:1rem;line-height:1.4;
- border:2px dashed #c9aaff;
+#openText {
+  margin-top: 12px;
+  font-size: 20px;
+  font-weight: 600;
 }
 
-h2{font-size:1.8rem;margin-bottom:8px;color:#444;}
+/* ------------------- PAGE FLIP ------------------- */
+
+.page {
+  display: none;
+  padding: 30px;
+  margin-top: 30px;
+  background: rgba(255,255,255,0.85);
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  animation: flipIn 0.7s ease;
+}
+
+@keyframes flipIn {
+  0% { transform: rotateY(-90deg); opacity: 0; }
+  100% { transform: rotateY(0deg); opacity: 1; }
+}
+
+/* flower image placeholder */
+.photoBox {
+  width: 180px;
+  height: 180px;
+  border: 2px dashed #c76ea5;
+  border-radius: 12px;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0.9;
+}
+
+/* buttons */
+.navBtn {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 6px;
+  margin: 20px 8px;
+  background: #ff4fb8;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.navBtn:hover {
+  transform: scale(1.07);
+}
+
+/* ------------------- FINAL NOTE ------------------- */
+
+#finalNote {
+  display: none;
+  padding: 25px;
+  background: #e8d0ff; /* lavender */
+  border-radius: 14px;
+  margin-top: 30px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  animation: flipIn 0.7s ease;
+}
+
 </style>
 </head>
-<body class="scrap">
+<body>
 
-<!-- ENVELOPE -->
-<div class="envelope-box" onclick="openEnv()">
- <div class="env" id="env"></div>
-</div>
+<div class="wrapper">
 
-<!-- PAGE 1 -->
-<div class="page" id="p1">
- <h2>Sunflower ✨</h2>
- <div class="frame">Sunflower Photo Placeholder</div>
- <p>Yaha sunflower ka paragraph aayega.</p>
- <button class="btn" onclick="go(2)">Next</button>
-</div>
+  <div id="envelope" onclick="openEnvelope()"></div>
+  <div id="openText">Open karrrr bhaiii ✨</div>
 
-<!-- PAGE 2 -->
-<div class="page" id="p2">
- <h2>Pink Rose ✨</h2>
- <div class="frame">Pink Rose Placeholder</div>
- <p>Yaha pink rose ka paragraph aayega.</p>
- <button class="btn" onclick="go(1)">Prev</button>
- <button class="btn" onclick="go(3)">Next</button>
-</div>
+  <!-- ------------------ PAGES ------------------ -->
 
-<!-- PAGE 3 -->
-<div class="page" id="p3">
- <h2>Yellow Rose ✨</h2>
- <div class="frame">Yellow Rose Placeholder</div>
- <p>Yaha yellow rose ka paragraph aayega.</p>
- <button class="btn" onclick="go(2)">Prev</button>
- <button class="btn" onclick="go(4)">Next</button>
-</div>
+  <div id="page1" class="page">
+    <h2>🌻 Sunflower ✨</h2>
+    <div class="photoBox">Sunflower Photo Placeholder</div>
+    <p>Yaha sunflower ka paragraph ayega.</p>
+    <button class="navBtn" onclick="nextPage(2)">Next</button>
+  </div>
 
-<!-- FINAL FOLDED NOTE -->
-<div class="page" id="p4">
- <div class="fold" onclick="openNote()">Open karrrr bhaiii ✨</div>
- <div class="inner" id="inner">
-  Yaha tera final paragraph aayega. Tu ise Notepad se edit kar sakta hai.
- </div>
- <button class="btn" onclick="go(3)">Prev</button>
+  <div id="page2" class="page">
+    <h2>🌸 Pink Rose ✨</h2>
+    <div class="photoBox">Pink Rose Placeholder</div>
+    <p>Yaha pink rose ka paragraph ayega.</p>
+    <button class="navBtn" onclick="nextPage(1)">Prev</button>
+    <button class="navBtn" onclick="nextPage(3)">Next</button>
+  </div>
+
+  <div id="page3" class="page">
+    <h2>🌼 Yellow Rose ✨</h2>
+    <div class="photoBox">Yellow Rose Placeholder</div>
+    <p>Yaha yellow rose ka paragraph ayega.</p>
+    <button class="navBtn" onclick="nextPage(2)">Prev</button>
+    <button class="navBtn" onclick="showFinal()">Final</button>
+  </div>
+
+  <!-- ------------------ FINAL NOTE ------------------ -->
+
+  <div id="finalNote">
+    <h2>💌 Final Note ✨</h2>
+    <p style="font-size:18px;">
+      Yaha tera final paragraph ayega.  
+      Tu is line ko Notepad me edit karega.
+    </p>
+  </div>
+
 </div>
 
 <script>
-function openEnv(){
- document.getElementById('env').classList.add('open');
- setTimeout(()=>{go(1)},600);
+/* envelope open */
+function openEnvelope() {
+  document.getElementById("envelope").style.display = "none";
+  document.getElementById("openText").style.display = "none";
+  document.getElementById("page1").style.display = "block";
 }
 
-function go(n){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- let pg=document.getElementById('p'+n);
- pg.classList.add('active');
- pg.classList.add('flip');
- setTimeout(()=>pg.classList.remove('flip'),700);
+/* page navigation */
+function nextPage(page) {
+  let pages = ["page1","page2","page3"];
+  pages.forEach(p => document.getElementById(p).style.display = "none");
+  document.getElementById("page" + page).style.display = "block";
 }
 
-function openNote(){
- document.getElementById('inner').style.display='block';
+/* final note */
+function showFinal() {
+  document.getElementById("page1").style.display = "none";
+  document.getElementById("page2").style.display = "none";
+  document.getElementById("page3").style.display = "none";
+  document.getElementById("finalNote").style.display = "block";
+}
+
+/* random sparkles */
+for (let i = 0; i < 25; i++) {
+  let s = document.createElement("div");
+  s.className = "sparkle";
+  s.style.top = Math.random() * 100 + "vh";
+  s.style.left = Math.random() * 100 + "vw";
+  s.style.animationDelay = Math.random() + "s";
+  document.body.appendChild(s);
 }
 </script>
 
